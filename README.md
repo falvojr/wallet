@@ -16,7 +16,7 @@ Você só precisa de um navegador. Não há cadastro e nenhum dado sai do seu di
 3. Na aba **Metas**, defina o percentual alvo de cada classe (a soma deve fechar em 100%) e a meta em reais da Reserva de Emergência.
 4. Pronto. O badge **`aportar`** indica o melhor destino para o próximo aporte.
 
-Para **cotações automáticas** (opcional): crie uma API Key gratuita em [brapi.dev](https://brapi.dev), cole em ⚙️ **Configurações** e clique em **Cotar**. Ela cobre toda a renda variável (ações, FIIs, stocks e REITs); cripto e câmbio vêm do [CoinGecko](https://www.coingecko.com), sem chave. Os preços ficam salvos no dispositivo, com aviso quando desatualizados (mais de 24 horas).
+Para **cotações automáticas** (opcional): crie um token gratuito na [brapi.dev](https://brapi.dev), cole em ⚙️ **Configurações** e clique em **Cotar**. Ela cobre toda a renda variável (ações, FIIs, stocks e REITs); cripto e câmbio vêm do [CoinGecko](https://www.coingecko.com), sem chave. Os preços ficam salvos no dispositivo, com aviso quando desatualizados (mais de 24 horas).
 
 ## 🎯 Estratégia
 
@@ -48,10 +48,10 @@ O site é um PWA e funciona offline após a primeira visita. Instale pelo menu d
 ## ❓ Perguntas frequentes
 
 **Meus dados vão para algum servidor?**
-Não. Tudo fica no `localStorage` do navegador; as API Keys são usadas apenas para consultar as APIs de cotação, direto do seu dispositivo.
+Não. Tudo fica no `localStorage` do navegador; o token é usado apenas para consultar as cotações, direto do seu dispositivo.
 
 **A cotação de um ativo não aparece. E agora?**
-Confira se as API Keys estão salvas em Configurações e clique em **Cotar**. Ativos com nome livre (ex.: `CDB Nubank`) não têm cotação: o valor informado é usado diretamente.
+Confira se o token está salvo em Configurações e clique em **Cotar**. Ativos com nome livre (ex.: `CDB Nubank`) não têm cotação: o valor informado é usado diretamente.
 
 **O que significa o badge `aportar`?**
 A classe (e o ativo) mais distante da meta, ou seja, o melhor destino do próximo aporte. Enquanto a meta da Reserva de Emergência não for atingida, ela é a única recomendação.
@@ -60,24 +60,4 @@ A classe (e o ativo) mais distante da meta, ou seja, o melhor destino do próxim
 
 HTML, CSS e JavaScript puros (ES2023+), sem build nem dependências de npm: as únicas bibliotecas são [D3](https://d3js.org) (gráfico de bolhas) e [Lucide](https://lucide.dev) (ícones), via CDN, com um Service Worker para o uso offline (PWA). Arquivos pequenos e sem build mantêm o projeto fácil de evoluir, inclusive com a ajuda de agentes de IA.
 
-Quem quiser os detalhes: as convenções de código estão em [CLAUDE.md](CLAUDE.md) e as decisões de arquitetura nas [ADRs](docs/adr/README.md).
-
-### Formato do JSON
-
-A carteira é exportada e importada como um JSON legível. Cada classe tem `items`, `target` (meta %) e `goal` (meta em R$, usada pela Reserva de Emergência); cada ativo tem `id`, `amount` e, opcionalmente, `target` (use `0` para ignorar no rebalanceamento) e `note`. As API Keys nunca são exportadas.
-
-```json
-{
-  "brStocks": {
-    "target": 25,
-    "items": [
-      { "id": "WEGE3", "amount": 50 },
-      { "id": "ITSA4", "amount": 100, "target": 0 }
-    ]
-  },
-  "emergencyReserve": {
-    "goal": 30000,
-    "items": [{ "id": "CDB", "amount": 30000 }]
-  }
-}
-```
+Quem quiser os detalhes: as convenções de código estão em [AGENTS.md](AGENTS.md), as decisões de arquitetura nas [ADRs](docs/adr/README.md) e o arquivo de backup em [Formato do JSON](docs/portfolio-json.md).

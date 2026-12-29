@@ -1,15 +1,8 @@
+import './local-storage.mjs';
 import { beforeEach, test } from 'node:test';
 import assert from 'node:assert/strict';
-
-// The modules read localStorage when they load, so the stub must exist before the import.
-const stored = new Map();
-globalThis.localStorage = {
-  getItem: key => stored.get(key) ?? null,
-  setItem: (key, value) => stored.set(key, value),
-};
-
-const { portfolio, settings } = await import('../js/state.js');
-const { classActualPct, portfolioTotalBRL, recommendedClasses, recommendedItems } = await import('../js/calc.js');
+import { portfolio, settings } from '../js/state.js';
+import { classActualPct, portfolioTotalBRL, recommendedClasses, recommendedItems } from '../js/calc.js';
 
 // Invented portfolio. Both classes are declared in BRL, so no quote is needed.
 function importPortfolio({ fixedIncome = 0, cash = 0, house = 0, reserve = 0, reserveGoal = 0 }) {

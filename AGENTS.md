@@ -1,6 +1,6 @@
-# CLAUDE.md
+# AGENTS.md
 
-Guia para trabalhar neste repositório.
+Guia para pessoas e agentes de IA que trabalham neste repositório.
 
 ## Projeto
 
@@ -30,7 +30,8 @@ Atenção: o Service Worker usa cache-first com atualização em segundo plano. 
 | `js/api.js` | Busca de cotações (brapi.dev para renda variável, CoinGecko para cripto e câmbio) |
 | `js/i18n.js` | Strings centralizadas da interface (pt-BR) |
 | `sw.js` | Service Worker (precache + cache em tempo de execução) |
-| `tests/` | Testes dos cálculos, com o executor nativo do Node, sem dependências |
+| `tests/` | Testes dos cálculos e verificações do repositório, com o executor nativo do Node, sem dependências |
+| `docs/portfolio-json.md` | Formato do JSON exportado, o contrato entre o app e quem lê o backup |
 
 Direção das dependências: `render`, `chart` e `calc` leem o estado; `api` escreve em `prices`; `app` orquestra tudo; `i18n` não depende de ninguém.
 
@@ -49,7 +50,9 @@ Direção das dependências: `render`, `chart` e `calc` leem o estado; `api` esc
 - `localStorage` usa as chaves `holding_*` definidas em `STORAGE_KEYS` (`js/state.js`). Toda importação passa por `normalizePortfolioData`.
 - Acessibilidade: controle clicável é `<button>`, tabela ordenável expõe `aria-sort`, tab ativa expõe `aria-current`.
 - Material Design 3 como referência de UI. Tokens de design em `style.css`, temas claro e escuro via `[data-theme]`.
-- Ao alterar arquivos do app, incremente `CACHE_NAME` em `sw.js` (`holding-vN`) para invalidar o cache dos clientes.
+- Ao alterar arquivos do app, incremente `CACHE_NAME` em `sw.js` (`holding-vN`) para invalidar o cache dos clientes. Basta uma vez por pull request.
+- Bibliotecas de CDN usam versão exata na URL (`d3@7.9.2`, não `d3@7`).
+- Ao mudar o que é exportado, atualize [docs/portfolio-json.md](docs/portfolio-json.md).
 
 ## Decisões de arquitetura
 
@@ -57,6 +60,15 @@ Registradas em [docs/adr](docs/adr/README.md). Antes de mudanças estruturais, l
 
 ## Verificação
 
-Rode `node --test` na raiz (Node 22.7 ou mais recente) ao alterar `js/calc.js` ou `js/state.js`; use só carteiras inventadas nos testes.
+Rode `node --test` na raiz (Node 22.7 ou mais recente) antes de cada commit. O GitHub roda o mesmo comando em todo pull request.
+
+| Arquivo | O que verifica |
+| --- | --- |
+| `tests/calc.test.mjs` | Percentuais e recomendação de aporte |
+| `tests/portfolio-json.test.mjs` | O exemplo documentado do JSON importa e exporta sem perdas |
+| `tests/project.test.mjs` | Arquivos offline, versões de CDN, textos da interface, índice de ADRs e links da documentação |
+| `tests/cache-version.test.mjs` | `CACHE_NAME` novo quando o app muda em relação à `origin/main` |
+
+Use só carteiras inventadas nos testes.
 A interface não tem testes automatizados. Valide manualmente no navegador: importação de JSON, aba Metas, ordenação da tabela, modais, Configurações e gráfico de bolhas.
 Tokens de API ficam apenas no `localStorage` do usuário; nunca commitar tokens ou dados pessoais de carteira.
