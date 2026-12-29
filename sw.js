@@ -1,4 +1,4 @@
-const CACHE_NAME = 'holding-v33';
+const CACHE_NAME = 'holding-v34';
 const APP_FILES = [
   './',
   './index.html',

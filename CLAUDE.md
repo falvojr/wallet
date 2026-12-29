@@ -30,6 +30,7 @@ Atenção: o Service Worker usa cache-first com atualização em segundo plano. 
 | `js/api.js` | Busca de cotações (brapi.dev para renda variável, CoinGecko para cripto e câmbio) |
 | `js/i18n.js` | Strings centralizadas da interface (pt-BR) |
 | `sw.js` | Service Worker (precache + cache em tempo de execução) |
+| `tests/` | Testes dos cálculos, com o executor nativo do Node, sem dependências |
 
 Direção das dependências: `render`, `chart` e `calc` leem o estado; `api` escreve em `prices`; `app` orquestra tudo; `i18n` não depende de ninguém.
 
@@ -56,5 +57,6 @@ Registradas em [docs/adr](docs/adr/README.md). Antes de mudanças estruturais, l
 
 ## Verificação
 
-Não há testes automatizados. Valide manualmente no navegador: importação de JSON, aba Metas, ordenação da tabela, modais, Configurações e gráfico de bolhas.
+Rode `node --test` na raiz (Node 22.7 ou mais recente) ao alterar `js/calc.js` ou `js/state.js`; use só carteiras inventadas nos testes.
+A interface não tem testes automatizados. Valide manualmente no navegador: importação de JSON, aba Metas, ordenação da tabela, modais, Configurações e gráfico de bolhas.
 Tokens de API ficam apenas no `localStorage` do usuário; nunca commitar tokens ou dados pessoais de carteira.
