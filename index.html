@@ -14,7 +14,7 @@
     rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.2/dist/d3.min.js"></script>
 </head>
 
 <body>
@@ -93,7 +93,7 @@
       <div class="modal-field">
         <label for="newAmount" data-i18n="addFieldAmount">Quantidade ou valor (R$)</label>
         <input type="text" id="newAmount" data-i18n-placeholder="addAmountHint"
-          placeholder="Ex.: 100 (use 0 para incluir sem posição)" inputmode="decimal" autocomplete="off">
+          placeholder="Ex: 100 (use 0 para incluir sem posição)" inputmode="decimal" autocomplete="off">
       </div>
       <div class="modal-field">
         <label for="newTarget" data-i18n="addFieldTarget">Meta % na Classe</label>
@@ -118,7 +118,7 @@
       <div class="modal-field">
         <label for="editNote" data-i18n="editFieldNote">Comentário (opcional)</label>
         <textarea id="editNote" rows="6" data-i18n-placeholder="notePlaceholder"
-          placeholder="Ex.: Vence em 2027, rendendo 120% do CDI"></textarea>
+          placeholder="Ex: Vence em 2027, rendendo 120% do CDI"></textarea>
       </div>
       <div class="modal-actions modal-actions--split">
         <button type="button" class="btn btn--text btn--danger" id="editDelete" data-i18n="btnDelete">Excluir</button>
@@ -138,7 +138,7 @@
         <i data-lucide="key-round" class="modal-section-icon"></i>
         <span data-i18n="settingsSectionApis">Cotações</span>
       </h4>
-      <p class="modal-hint" data-i18n-html="settingsHint">Crie uma API Key na <a href="https://brapi.dev" target="_blank" rel="noopener">brapi.dev</a> para cotar seus ativos.</p>
+      <p class="modal-hint" data-i18n-html="settingsHint">Crie um token na <a href="https://brapi.dev" target="_blank" rel="noopener">brapi.dev</a> para cotar seus ativos.</p>
       <div class="modal-field">
         <div class="input-reveal">
           <input type="text" id="brapiToken" class="token-masked" data-i18n-placeholder="tokenPlaceholder"

@@ -12,7 +12,7 @@ Reanexar listeners após cada render seria repetitivo e propenso a vazamentos.
 ## Decisão
 
 Eventos de elementos dinâmicos usam delegação: listeners únicos em contêineres estáveis (`#panels`, `#tabNav`) identificam o alvo com `closest()` e
-data-attributes que declaram a intenção (`data-goto`, `data-sort`, `data-toggle-chart`, `data-order-swap`, `data-add-class`, `data-class`/`data-idx`, `data-note-*`).
+data-attributes que declaram a intenção (`data-goto`, `data-sort`, `data-toggle-chart`, `data-order-swap`, `data-add-class`, `data-class`/`data-idx`, `data-edit-class`/`data-edit-idx`).
 
 Elementos estáticos do HTML (botões do header, modais) usam listeners diretos, anexados uma única vez no bootstrap.
 

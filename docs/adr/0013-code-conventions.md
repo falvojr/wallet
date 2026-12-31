@@ -11,7 +11,7 @@ Sem registro escrito, cada contribuição (humana ou assistida) tenderia a um es
 
 ## Decisão
 
-Manter as convenções operacionais em um único lugar, o [CLAUDE.md](../../CLAUDE.md), com o `.editorconfig` cobrindo o que os editores aplicam sozinhos.
+Manter as convenções operacionais em um único lugar, o [AGENTS.md](../../AGENTS.md), nome que várias ferramentas de IA reconhecem, com o `.editorconfig` cobrindo o que os editores aplicam sozinhos.
 Dois princípios merecem registro aqui:
 
 - Limite de 160 colunas como teto, não meta: comentários de linha única e expressões simples não são quebrados; estruturas com lógica encadeada mantêm indentação convencional.
@@ -20,5 +20,5 @@ Dois princípios merecem registro aqui:
 ## Consequências
 
 - Consistência sem toolchain; o custo é disciplina manual na revisão.
-- Regras novas entram no CLAUDE.md, não aqui: esta ADR registra apenas a decisão de documentá-las e onde.
+- Regras novas entram no AGENTS.md, não aqui: esta ADR registra apenas a decisão de documentá-las e onde.
 - Se o projeto ganhar mais contribuintes, vale considerar um formatador automático e revisitar esta ADR.

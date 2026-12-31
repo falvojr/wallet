@@ -24,6 +24,7 @@ Decisões superadas não são apagadas: o status muda para "Substituída" com li
 | [0011](0011-material-design-3-with-design-tokens.md) | Material Design 3 como referência visual, com design tokens em CSS | Técnica | Aceita |
 | [0012](0012-native-semantics-first-accessibility.md) | Acessibilidade com semântica nativa primeiro | Técnica | Aceita |
 | [0013](0013-code-conventions.md) | Convenções de código e estilo | Técnica | Aceita |
+| [0014](0014-automated-checks-without-dependencies.md) | Verificações automáticas sem dependências | Técnica | Aceita |
 
 ## Como criar uma nova ADR
 

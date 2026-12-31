@@ -1,4 +1,4 @@
-import { CLASS_KEYS, DECLARED_CLASSES, portfolio, preferences, prices, settings, isTicker } from './state.js';
+import { CLASS_KEYS, DECLARED_CLASSES, NON_REBALANCED_CLASSES, portfolio, preferences, prices, settings, isTicker } from './state.js';
 
 export function formatBRL(value) {
   return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -55,6 +55,9 @@ function totalBRL(includeKey) {
 // Full portfolio value across all classes.
 export const portfolioTotalBRL = () => totalBRL(() => true);
 
+// Base for class percentages: only the classes that follow percentage targets, so a house or a complete reserve does not distort them.
+const rebalancedTotalBRL = () => totalBRL(key => !NON_REBALANCED_CLASSES.has(key));
+
 // Portfolio value considering only classes visible in the chart.
 export const chartVisibleTotalBRL = () => totalBRL(key => !preferences.isChartHidden(key));
 
@@ -64,9 +67,11 @@ export const classTargetPct = key => portfolio.target(key);
 // A class with target = 0 does not participate in rebalancing; the emergency reserve stays active because it uses a BRL goal instead.
 export const isClassInactive = key => key !== 'emergencyReserve' && portfolio.target(key) === 0;
 
+// Share of a class among the rebalanced classes. Null for classes outside the rebalancing.
 export function classActualPct(key) {
+  if (NON_REBALANCED_CLASSES.has(key)) return null;
   const value = classTotalBRL(key);
-  const { total } = portfolioTotalBRL();
+  const { total } = rebalancedTotalBRL();
   return value !== null && total > 0 ? (value / total) * 100 : null;
 }
 
@@ -109,15 +114,16 @@ function classThreshold(key) {
 export function recommendedClasses() {
   if (portfolio.isEmergencyUnmet()) return ['emergencyReserve'];
 
-  const { total } = portfolioTotalBRL();
-  if (total <= 0) return [];
+  const { total } = rebalancedTotalBRL();
 
   return portfolio.activeKeys()
     .filter(key => portfolio.items(key).length > 0)
     .map(key => {
       const value = classTotalBRL(key);
-      const shortfall = value !== null ? classTargetPct(key) - (value / total) * 100 : null;
-      return { key, shortfall };
+      if (value === null) return { key, shortfall: null };
+      // Before the first contribution every class is at 0%, so the largest target comes first.
+      const actual = total > 0 ? (value / total) * 100 : 0;
+      return { key, shortfall: classTargetPct(key) - actual };
     })
     .filter(({ key, shortfall }) => shortfall !== null && shortfall >= classThreshold(key))
     .toSorted((a, b) => b.shortfall - a.shortfall)

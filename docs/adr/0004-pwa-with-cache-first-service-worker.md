@@ -18,4 +18,4 @@ aplicada tanto à origem do app quanto aos CDNs conhecidos (jsDelivr e Google Fo
 
 - Abertura instantânea e funcionamento offline completo, incluindo ícones, gráfico e fontes.
 - Atualizações chegam "uma recarga depois": a primeira recarga serve o cache e atualiza em segundo plano, a segunda mostra a nova versão.
-- Esquecer de incrementar `CACHE_NAME` atrasa a entrega de updates para quem já tem o app instalado.
+- Esquecer de incrementar `CACHE_NAME` atrasa a entrega de updates para quem já tem o app instalado. A verificação da ADR [0014](0014-automated-checks-without-dependencies.md) acusa o esquecimento.
